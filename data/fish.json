@@ -1,0 +1,1499 @@
+[
+ {
+  "id": "crucian",
+  "name": "鯽魚",
+  "full": "鯽魚",
+  "region": "湖泊池塘",
+  "min": 10,
+  "max": 35,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "tilapia",
+  "name": "吳郭魚",
+  "full": "吳郭魚",
+  "region": "湖泊池塘",
+  "min": 15,
+  "max": 45,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "bluegill",
+  "name": "藍鰓太陽魚",
+  "full": "藍鰓太陽魚",
+  "region": "湖泊池塘",
+  "min": 8,
+  "max": 25,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "carp",
+  "name": "鯉魚",
+  "full": "鯉魚",
+  "region": "湖泊池塘",
+  "min": 30,
+  "max": 90,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "grass_carp",
+  "name": "草魚",
+  "full": "草魚",
+  "region": "湖泊池塘",
+  "min": 40,
+  "max": 120,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "silver_carp",
+  "name": "鰱魚",
+  "full": "鰱魚",
+  "region": "湖泊池塘",
+  "min": 40,
+  "max": 100,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "golden_koi",
+  "name": "黃金錦鯉",
+  "full": "黃金錦鯉",
+  "region": "湖泊池塘",
+  "min": 40,
+  "max": 80,
+  "rarity": "稀有",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "perch",
+  "name": "河鱸",
+  "full": "河鱸",
+  "region": "日本與北國淡水",
+  "min": 15,
+  "max": 45,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "shovel_jaw",
+  "name": "苦花",
+  "full": "苦花(台灣鏟頜魚)",
+  "region": "台灣溪流",
+  "min": 15,
+  "max": 40,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "trout",
+  "name": "虹鱒",
+  "full": "虹鱒",
+  "region": "日本與北國淡水",
+  "min": 20,
+  "max": 60,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "bass",
+  "name": "大口黑鱸",
+  "full": "大口黑鱸",
+  "region": "湖泊池塘",
+  "min": 25,
+  "max": 70,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "culter",
+  "name": "翹嘴鮊",
+  "full": "翹嘴鮊(曲腰魚)",
+  "region": "湖泊池塘",
+  "min": 30,
+  "max": 80,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "mandarin_fish",
+  "name": "鱖魚",
+  "full": "鱖魚",
+  "region": "湖泊池塘",
+  "min": 20,
+  "max": 50,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "yellow_catfish",
+  "name": "黃顙魚",
+  "full": "黃顙魚",
+  "region": "湖泊池塘",
+  "min": 10,
+  "max": 30,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "pike",
+  "name": "白斑狗魚",
+  "full": "白斑狗魚",
+  "region": "日本與北國淡水",
+  "min": 40,
+  "max": 120,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth",
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "snakehead",
+  "name": "鱧魚",
+  "full": "鱧魚(雷魚)",
+  "region": "湖泊池塘",
+  "min": 30,
+  "max": 90,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth",
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "peacock_bass",
+  "name": "皇冠三間",
+  "full": "皇冠三間(孔雀鱸)",
+  "region": "湖泊池塘",
+  "min": 25,
+  "max": 70,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "catfish",
+  "name": "鯰魚",
+  "full": "鯰魚",
+  "region": "湖泊池塘",
+  "min": 40,
+  "max": 150,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "eel",
+  "name": "鰻魚",
+  "full": "鰻魚",
+  "region": "湖泊池塘",
+  "min": 40,
+  "max": 100,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": true
+ },
+ {
+  "id": "mottled_eel",
+  "name": "鱸鰻",
+  "full": "鱸鰻",
+  "region": "湖泊池塘",
+  "min": 60,
+  "max": 180,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": true
+ },
+ {
+  "id": "sturgeon",
+  "name": "鱘魚",
+  "full": "鱘魚",
+  "region": "日本與北國淡水",
+  "min": 80,
+  "max": 250,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "sardine",
+  "name": "沙丁魚",
+  "full": "沙丁魚",
+  "region": "外海",
+  "min": 10,
+  "max": 25,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "horse_mackerel",
+  "name": "竹筴魚",
+  "full": "竹筴魚",
+  "region": "外海",
+  "min": 15,
+  "max": 35,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "mackerel",
+  "name": "鯖魚",
+  "full": "鯖魚",
+  "region": "外海",
+  "min": 25,
+  "max": 50,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "sea_bream",
+  "name": "黑鯛",
+  "full": "黑鯛",
+  "region": "磯釣與礁區",
+  "min": 20,
+  "max": 55,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "red_seabream",
+  "name": "嘉鱲",
+  "full": "嘉鱲(真鯛)",
+  "region": "磯釣與礁區",
+  "min": 25,
+  "max": 80,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "sillago",
+  "name": "沙梭",
+  "full": "沙梭(鱚)",
+  "region": "紅樹林與河口",
+  "min": 12,
+  "max": 30,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "threadfin",
+  "name": "午仔魚",
+  "full": "午仔魚",
+  "region": "紅樹林與河口",
+  "min": 20,
+  "max": 50,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "flounder",
+  "name": "比目魚",
+  "full": "比目魚",
+  "region": "紅樹林與河口",
+  "min": 25,
+  "max": 70,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "scorpionfish",
+  "name": "石狗公",
+  "full": "石狗公",
+  "region": "磯釣與礁區",
+  "min": 10,
+  "max": 30,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "venomous"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "hairtail",
+  "name": "白帶魚",
+  "full": "白帶魚",
+  "region": "磯釣與礁區",
+  "min": 60,
+  "max": 130,
+  "rarity": "常見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth",
+   "school"
+  ],
+  "swim": true,
+  "mid": true
+ },
+ {
+  "id": "bigfin_squid",
+  "name": "軟絲",
+  "full": "軟絲(擬烏賊)",
+  "region": "磯釣與礁區",
+  "min": 15,
+  "max": 45,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": false,
+  "mid": false
+ },
+ {
+  "id": "sea_bass",
+  "name": "海鱸",
+  "full": "海鱸",
+  "region": "紅樹林與河口",
+  "min": 35,
+  "max": 90,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "cod",
+  "name": "鱈魚",
+  "full": "鱈魚",
+  "region": "冷水海域",
+  "min": 40,
+  "max": 120,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "salmon",
+  "name": "鮭魚",
+  "full": "鮭魚",
+  "region": "冷水海域",
+  "min": 50,
+  "max": 110,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "grouper",
+  "name": "石斑魚",
+  "full": "石斑魚",
+  "region": "磯釣與礁區",
+  "min": 30,
+  "max": 120,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "moray",
+  "name": "錢鰻",
+  "full": "錢鰻(裸胸鯙)",
+  "region": "磯釣與礁區",
+  "min": 50,
+  "max": 150,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": true
+ },
+ {
+  "id": "mahi",
+  "name": "鬼頭刀",
+  "full": "鬼頭刀",
+  "region": "外海",
+  "min": 60,
+  "max": 150,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth",
+   "jumper",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "amberjack",
+  "name": "紅甘",
+  "full": "紅甘(高體鰤)",
+  "region": "外海",
+  "min": 50,
+  "max": 150,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "gt",
+  "name": "浪人鰺",
+  "full": "浪人鰺(GT)",
+  "region": "外海",
+  "min": 60,
+  "max": 170,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "skipjack",
+  "name": "正鰹",
+  "full": "正鰹(煙仔)",
+  "region": "外海",
+  "min": 40,
+  "max": 90,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "yellowfin",
+  "name": "黃鰭鮪魚",
+  "full": "黃鰭鮪魚",
+  "region": "外海",
+  "min": 60,
+  "max": 180,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "sailfish",
+  "name": "雨傘旗魚",
+  "full": "雨傘旗魚",
+  "region": "外海",
+  "min": 150,
+  "max": 300,
+  "rarity": "稀有",
+  "expedition": null,
+  "desc": "",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "giant_grouper",
+  "name": "龍膽石斑",
+  "full": "龍膽石斑",
+  "region": "外海出征",
+  "min": 80,
+  "max": 200,
+  "rarity": "稀有",
+  "expedition": "giant",
+  "desc": "",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "qili",
+  "name": "奇力魚",
+  "full": "奇力魚",
+  "region": "湖泊池塘",
+  "min": 10,
+  "max": 18,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "日月潭特有的銀色小魚,成群在水面覓食,被網起來時會在水面跳。當地漁民有箱網養殖後放流。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "zacco",
+  "name": "粗首馬口鱲",
+  "full": "粗首馬口鱲(溪哥)",
+  "region": "台灣溪流",
+  "min": 8,
+  "max": 20,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "台灣溪流最常見的魚之一,繁殖期的雄魚身上會出現鮮豔的藍綠色和紅色。喜歡淺灘和緩流。",
+  "img": true,
+  "flags": [
+   "jumper",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "acrossocheilus",
+  "name": "台灣石𩾷",
+  "full": "台灣石𩾷(石斑仔)",
+  "region": "台灣溪流",
+  "min": 10,
+  "max": 30,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "身上有五到六條黑色橫帶,住在中上游有石頭的溪段,石縫間覓食。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "alticorpus",
+  "name": "高身鏟頜魚",
+  "full": "高身鏟頜魚",
+  "region": "台灣溪流",
+  "min": 15,
+  "max": 40,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "台灣特有種,只住在東部、南部水質乾淨的溪流,用下頜刮食石頭上的藻類。數量少,釣到要珍惜。",
+  "img": true,
+  "flags": [
+   "protected"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "candidia",
+  "name": "台灣縱紋鱲",
+  "full": "台灣縱紋鱲",
+  "region": "台灣溪流",
+  "min": 8,
+  "max": 15,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "身體側面有一條黑色縱紋的小魚,在溪流的緩流處成群游動。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "spinibarbus",
+  "name": "何氏棘鲃",
+  "full": "何氏棘鲃(軍魚)",
+  "region": "台灣溪流",
+  "min": 30,
+  "max": 75,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "台灣大型的原生鯉科魚,住在大河的深潭,力氣非常大,溪釣客的夢幻魚。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "brown_trout",
+  "name": "褐鱒",
+  "full": "褐鱒",
+  "region": "日本與北國淡水",
+  "min": 30,
+  "max": 80,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "從歐洲引進的鱒魚,在中禪寺湖可以長到 80 cm 以上。很謹慎,清晨和黃昏才會靠岸。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "lake_trout",
+  "name": "湖紅點鮭",
+  "full": "湖紅點鮭(Lake Trout)",
+  "region": "日本與北國淡水",
+  "min": 40,
+  "max": 100,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "喜歡 4~10°C 冷水的大型鮭鱒,夏天躲在深處。用 10~20 g 的湯匙亮片在底部抬落最有效。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "himemasu",
+  "name": "姬鱒",
+  "full": "姬鱒(ヒメマス)",
+  "region": "日本與北國淡水",
+  "min": 20,
+  "max": 40,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "紅鮭的陸封型,成群在中層游動,肉是漂亮的橘紅色。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "iwana",
+  "name": "白點鮭",
+  "full": "白點鮭(イワナ)",
+  "region": "日本與北國淡水",
+  "min": 20,
+  "max": 60,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "住在最上游的冷水魚,身上有白色斑點。在湖裡長得特別大,有接近 70 cm 的紀錄。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "smelt",
+  "name": "公魚",
+  "full": "公魚(ワカサギ)",
+  "region": "日本與北國淡水",
+  "min": 6,
+  "max": 14,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "成群的小魚,冬天冰上釣的代表。中禪寺湖唯一可以用餌釣的魚。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "greenling",
+  "name": "大瀧六線魚",
+  "full": "大瀧六線魚(アイナメ)",
+  "region": "冷水海域",
+  "min": 25,
+  "max": 55,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "住在岩礁、消波塊和防波堤邊,北海道岸釣最受歡迎的魚之一。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "hokke",
+  "name": "遠東多線魚",
+  "full": "遠東多線魚(花魚)",
+  "region": "冷水海域",
+  "min": 25,
+  "max": 45,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "北海道的代表魚,成群洄游到港口和堤防,用南極蝦撒餌一次可以釣很多條。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "rockfish",
+  "name": "許氏平鮋",
+  "full": "許氏平鮋(黑ソイ)",
+  "region": "冷水海域",
+  "min": 25,
+  "max": 55,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "夜晚活躍的岩礁魚,大嘴一口吞下軟蟲。上鉤後會拚命往岩縫裡鑽。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "sculpin",
+  "name": "杜父魚",
+  "full": "杜父魚(カジカ)",
+  "region": "冷水海域",
+  "min": 15,
+  "max": 45,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "頭大、嘴大的底棲魚,冬天到春天最好釣,北海道南北的沙灘和漁港都有。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "pink_salmon",
+  "name": "細鱗大麻哈魚",
+  "full": "細鱗大麻哈魚(カラフトマス)",
+  "region": "冷水海域",
+  "min": 40,
+  "max": 60,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "7 月底到 9 月洄游到北海道沿岸,在表層用湯匙亮片或米諾釣,約 50 cm。",
+  "img": true,
+  "flags": [
+   "jumper",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "piranha",
+  "name": "紅腹食人魚",
+  "full": "紅腹食人魚",
+  "region": "亞馬遜",
+  "min": 15,
+  "max": 33,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "成群的肉食魚,牙齒像剃刀,沒有鋼絲前導線很容易被咬斷。聞到血腥味會一擁而上。",
+  "img": true,
+  "flags": [
+   "teeth",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "arapaima",
+  "name": "巨骨舌魚",
+  "full": "巨骨舌魚(Arapaima)",
+  "region": "亞馬遜",
+  "min": 100,
+  "max": 300,
+  "rarity": "稀有",
+  "expedition": null,
+  "desc": "世界最大的淡水魚之一,可以長到 3 公尺、200 kg。用空氣呼吸,每隔一段時間浮到水面換氣。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "redtail_catfish",
+  "name": "紅尾鯰",
+  "full": "紅尾鯰",
+  "region": "亞馬遜",
+  "min": 50,
+  "max": 140,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "尾巴是紅色的大型鯰魚,亞馬遜的頂級掠食者之一,上鉤後一直往河底拉。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "arowana",
+  "name": "銀帶",
+  "full": "銀帶(銀龍魚)",
+  "region": "亞馬遜",
+  "min": 40,
+  "max": 100,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "會跳出水面捕食樹枝上的昆蟲和小動物,中鉤後不停跳躍。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "payara",
+  "name": "大鱗犬齒脂鯉",
+  "full": "大鱗犬齒脂鯉(Payara)",
+  "region": "亞馬遜",
+  "min": 40,
+  "max": 110,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "下顎有兩根超長的犬齒,外號「吸血鬼魚」,速度極快,喜歡急流。",
+  "img": true,
+  "flags": [
+   "teeth",
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "tambaqui",
+  "name": "大蓋巨脂鯉",
+  "full": "大蓋巨脂鯉(Tambaqui)",
+  "region": "亞馬遜",
+  "min": 40,
+  "max": 100,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "吃落到水裡的果實和種子,有像人一樣的臼齒。雨季在淹水森林裡覓食。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "mullet",
+  "name": "鯔",
+  "full": "鯔(烏魚)",
+  "region": "紅樹林與河口",
+  "min": 25,
+  "max": 70,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "河口最常見的大型魚,成群在水面附近吃有機碎屑,常常跳出水面。冬天洄游時的烏魚子很有名。",
+  "img": true,
+  "flags": [
+   "jumper",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "terapon",
+  "name": "花身雞魚",
+  "full": "花身雞魚(斑吾)",
+  "region": "紅樹林與河口",
+  "min": 12,
+  "max": 30,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "身上有三條彎彎的黑色縱帶,河口和紅樹林成群出現,咬餌很積極。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "mudskipper",
+  "name": "彈塗魚",
+  "full": "彈塗魚",
+  "region": "紅樹林與河口",
+  "min": 8,
+  "max": 20,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "可以在泥灘上爬行、用皮膚呼吸的魚。退潮時一大片在泥灘上跳來跳去。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "scat",
+  "name": "金錢魚",
+  "full": "金錢魚",
+  "region": "紅樹林與河口",
+  "min": 10,
+  "max": 35,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "圓扁的身體上有很多黑色圓點,像一枚枚銅錢。背鰭的刺有毒,拿的時候要小心。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "barramundi",
+  "name": "尖吻鱸",
+  "full": "尖吻鱸(金目鱸)",
+  "region": "紅樹林與河口",
+  "min": 40,
+  "max": 120,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "紅樹林和河口的王者,眼睛在光線下會發出金色反光。上鉤後會跳出水面甩頭。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "mangrove_jack",
+  "name": "紫紅笛鯛",
+  "full": "紫紅笛鯛(紅槽)",
+  "region": "紅樹林與河口",
+  "min": 25,
+  "max": 70,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "躲在紅樹林的樹根之間,咬到之後會立刻往樹根裡衝,要馬上硬拉。",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "girella",
+  "name": "瓜子鱲",
+  "full": "瓜子鱲(黑毛)",
+  "region": "磯釣與礁區",
+  "min": 20,
+  "max": 50,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "基隆、宜蘭東北角很受歡迎的磯釣魚,在潮間帶吃石髮藻,冬天最肥美。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "white_bream",
+  "name": "黃錫鯛",
+  "full": "黃錫鯛(白毛)",
+  "region": "磯釣與礁區",
+  "min": 20,
+  "max": 45,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "銀白色的鯛魚,腹鰭和臀鰭帶黃色。礁岩和堤防邊成群出現。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "rabbitfish",
+  "name": "褐臭肚魚",
+  "full": "褐臭肚魚(臭肚)",
+  "region": "磯釣與礁區",
+  "min": 15,
+  "max": 40,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "吃海藻的魚,內臟有特殊的氣味所以叫「臭肚」。鰭棘有毒,被刺到非常痛。",
+  "img": true,
+  "flags": [
+   "venomous",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "stone_bream",
+  "name": "條石鯛",
+  "full": "條石鯛(石鯛)",
+  "region": "磯釣與礁區",
+  "min": 25,
+  "max": 70,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "日本磯釣的「磯の王者」,牙齒堅硬能咬碎海膽和貝類。試探很久、真咬只有一瞬間。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "parrotfish",
+  "name": "鸚哥魚",
+  "full": "鸚哥魚",
+  "region": "磯釣與礁區",
+  "min": 25,
+  "max": 70,
+  "rarity": "少見",
+  "expedition": null,
+  "desc": "用鳥嘴一樣的牙齒啃珊瑚上的藻類,排出的沙子是白沙灘的來源之一。晚上會吐黏液包住自己睡覺。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "triggerfish",
+  "name": "炮彈魚",
+  "full": "炮彈魚",
+  "region": "磯釣與礁區",
+  "min": 20,
+  "max": 60,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "皮很硬、牙齒很利,常常把餌偷吃乾淨。背上的硬棘可以卡在礁縫裡。",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "black_marlin",
+  "name": "立翅旗魚",
+  "full": "立翅旗魚(黑皮旗魚)",
+  "region": "外海出征",
+  "min": 200,
+  "max": 450,
+  "rarity": "傳說",
+  "expedition": "king",
+  "desc": "最大可以超過 700 kg 的巨大旗魚,台灣東部 11 月到 2 月的季節魚。中鉤後會整條跳出海面。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "giant_prawn",
+  "name": "泰國蝦",
+  "full": "泰國蝦(羅氏沼蝦)",
+  "region": "湖泊池塘",
+  "min": 10,
+  "max": 30,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "台灣釣蝦場的主角,藍色的大螯比身體還長。抱住餌以後會慢慢拖著浮標走,要等牠吃進去再輕輕提竿。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "milkfish",
+  "name": "虱目魚",
+  "full": "虱目魚",
+  "region": "湖泊池塘",
+  "min": 30,
+  "max": 100,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "台南、嘉義魚塭最有名的養殖魚,吃藻類,嘴巴很小很難上鉤。力氣很大,中鉤後會在水面狂奔。",
+  "img": true,
+  "flags": [
+   "jumper",
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "ayu",
+  "name": "香魚",
+  "full": "香魚(鮎)",
+  "region": "日本與北國淡水",
+  "min": 12,
+  "max": 30,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "清澈溪流裡吃石頭上青苔的魚,身上有淡淡的西瓜香。日本的「友釣」是用一條活香魚當誘餌,去引地盤裡的香魚攻擊。",
+  "img": true,
+  "flags": [
+   "school"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "yamame",
+  "name": "山女魚",
+  "full": "山女魚(ヤマメ)",
+  "region": "日本與北國淡水",
+  "min": 15,
+  "max": 40,
+  "rarity": "普通",
+  "expedition": null,
+  "desc": "日本溪流的女王,身體側面有一排像指紋的橢圓形斑紋。非常警覺,人影一晃就躲起來。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "itou",
+  "name": "哲羅魚",
+  "full": "哲羅魚(イトウ)",
+  "region": "日本與北國淡水",
+  "min": 60,
+  "max": 150,
+  "rarity": "稀有",
+  "expedition": null,
+  "desc": "北海道傳說中的巨大鮭魚,可以長到 1.5 公尺,活 20 年以上。數量很少,釣到請拍照後放回河裡。",
+  "img": true,
+  "flags": [
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "biwa_catfish",
+  "name": "琵琶湖大鯰",
+  "full": "琵琶湖大鯰(ビワコオオナマズ)",
+  "region": "日本與北國淡水",
+  "min": 60,
+  "max": 130,
+  "rarity": "稀有",
+  "expedition": null,
+  "desc": "只住在琵琶湖的日本最大鯰魚,超過 1 公尺。晚上才出來在湖底獵魚,中鉤後一路往深處拉。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "bluefin_tuna",
+  "name": "黑鮪魚",
+  "full": "黑鮪魚(太平洋黑鮪)",
+  "region": "外海出征",
+  "min": 120,
+  "max": 300,
+  "rarity": "傳說",
+  "expedition": "giant",
+  "desc": "每年 4 到 6 月沿著黑潮游過台灣東部的海中霸王,屏東東港的黑鮪魚季就是在等牠。大的超過 300 kg。",
+  "img": true,
+  "flags": [],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "blue_shark",
+  "name": "大青鯊",
+  "full": "大青鯊",
+  "region": "外海出征",
+  "min": 150,
+  "max": 300,
+  "rarity": "少見",
+  "expedition": "giant",
+  "desc": "全身亮藍色的細長鯊魚,外海最常見的鯊魚。會一直繞著船轉,牙齒很利。",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "hammerhead",
+  "name": "紅肉丫髻鮫",
+  "full": "紅肉丫髻鮫(雙髻鯊)",
+  "region": "外海出征",
+  "min": 200,
+  "max": 350,
+  "rarity": "稀有",
+  "expedition": "giant",
+  "desc": "頭像一把鐵鎚的鯊魚,眼睛長在鐵鎚兩端。中鉤後很會往側邊衝,船長要一直追。",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "mako",
+  "name": "灰鯖鯊",
+  "full": "灰鯖鯊(尖吻鯖鯊)",
+  "region": "外海出征",
+  "min": 180,
+  "max": 350,
+  "rarity": "稀有",
+  "expedition": "giant",
+  "desc": "游得最快的鯊魚,中鉤後會整條跳出海面。牙齒細長外露。",
+  "img": true,
+  "flags": [
+   "teeth",
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "tiger_shark",
+  "name": "虎鯊",
+  "full": "虎鯊",
+  "region": "外海出征",
+  "min": 250,
+  "max": 450,
+  "rarity": "稀有",
+  "expedition": "giant",
+  "desc": "身上有虎紋的大型鯊魚,什麼都吃。力氣最大,中鉤後一直往深處鑽,甩尾很兇。",
+  "img": true,
+  "flags": [
+   "teeth"
+  ],
+  "swim": true,
+  "mid": false
+ },
+ {
+  "id": "great_white",
+  "name": "大白鯊",
+  "full": "大白鯊",
+  "region": "外海出征",
+  "min": 400,
+  "max": 600,
+  "rarity": "傳說",
+  "expedition": "legend",
+  "desc": "傳說中的海洋霸主,一季可能只出現一次。中鉤後會衝撞船身。",
+  "img": true,
+  "flags": [
+   "teeth",
+   "jumper"
+  ],
+  "swim": true,
+  "mid": false
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "sailfish",
+  "pivot": [
+    -9,
+    8.25,
+    8
+  ],
+  "tail_swing": 13,
+  "tail_speed": 1.8,
+  "body_counter": 0.1
+}

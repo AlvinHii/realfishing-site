@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魚類圖鑑 | RealFishing</title>
+<meta name="description" content="RealFishing 的 91 種魚：台灣溪流、湖泊池塘、日本與北國、亞馬遜、紅樹林、礁區、冷水海域、外海與出征。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.filters { display: grid; gap: 16px; margin-bottom: 28px; }
+.regions { display: flex; flex-wrap: wrap; gap: 8px; }
+.regions button {
+  font: 500 15px "Noto Sans TC"; color: var(--foam); background: transparent;
+  border: 2px solid rgba(242,250,247,.35); padding: 6px 12px; min-height: 40px; cursor: pointer;
+}
+.regions button[aria-pressed="true"] { background: var(--foam); color: var(--ink); border-color: var(--foam); }
+.row2 { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.row2 label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.row2 input, .row2 select { font: 16px "Noto Sans TC"; padding: 8px 10px; min-height: 42px; border: 2px solid var(--ink); background: var(--foam); color: var(--ink); }
+.row2 input { width: min(320px, 70vw); }
+.count { font-size: 14px; color: var(--muted); margin-left: auto; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 40px 24px; }
+.grid .pic { height: 96px; display: flex; align-items: center; justify-content: center; margin: 6px 0 10px; }
+.grid .pic img { max-width: 210px; max-height: 92px; }
+.grid h3 { font-family: var(--pixel); font-weight: 400; font-size: 21px; margin: 0; }
+.grid .size { font-size: 14px; color: #3e6170; margin: 0 0 8px; }
+.grid .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.grid p.desc { font-size: 14px; line-height: 1.65; color: #2a4855; margin: 0; }
+.empty { padding: 40px 0; color: var(--muted); }
+.empty button { font: inherit; color: var(--foam); background: none; border: 0; border-bottom: 2px solid var(--bobber); cursor: pointer; padding: 0; }
+
+.legends { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.legend { text-align: center; padding: 18px 12px; border: 2px dashed rgba(255,213,106,.45); }
+.legend img { max-width: 200px; max-height: 90px; filter: brightness(0) drop-shadow(0 0 10px rgba(255,213,106,.5)); }
+.legend h3 { font-family: var(--pixel); font-weight: 400; font-size: 20px; color: var(--gold); margin: 12px 0 2px; }
+.legend p { margin: 0; font-size: 14px; color: var(--muted); }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="index.html">RealFishing</a>
+  <nav aria-label="網站"><a href="index.html">首頁</a><a href="fish.html" aria-current="page">魚類圖鑑</a><a href="pets.html">寵物</a><a href="updates.html">更新紀錄</a></nav>
+</header>
+
+<main class="page">
+  <h1>魚類圖鑑</h1>
+  <p class="lead">遊戲裡的 91 種魚，每一張圖都是直接從遊戲的 3D 模型畫出來的。體長是遊戲裡會出現的範圍。</p>
+
+  <div class="filters">
+    <div class="regions" id="regions" role="group" aria-label="地區"></div>
+    <div class="row2">
+      <label>找魚<input type="search" id="q" placeholder="例如：鯛、鯊、溪哥" autocomplete="off"></label>
+      <label>稀有度
+        <select id="rarity"><option value="">全部</option><option>常見</option><option>普通</option><option>少見</option><option>稀有</option><option>傳說</option></select>
+      </label>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>沒有符合的魚。<button type="button" id="reset">清掉篩選</button></div>
+
+  <h2>傳說魚王</h2>
+  <p class="lead">每一區有一條有名字的大魚。牠什麼時候、在哪裡出現，要在遊戲裡收集線索自己推理。這裡只給你看影子。</p>
+  <div class="legends" id="legends"></div>
+</main>
+<dialog class="v3d" id="v3d" aria-labelledby="v3dTitle">
+  <div class="v3d-wrap"><canvas id="v3dCanvas"></canvas><p class="v3d-hint">拖曳可以轉，滾輪或兩指可以放大</p></div>
+  <div class="v3d-bar"><h2 id="v3dTitle"></h2><span class="sub" id="v3dSub"></span><button type="button" class="close" id="v3dClose">關閉</button></div>
+</dialog>
+<footer>RealFishing 是一個私人的 Minecraft 伺服器插件，和朋友一起玩。</footer>
+
+<script>
+const FLAG = { venomous: ["有毒刺", "warn"], protected: ["保育類，只能放流", "warn"], teeth: ["牙齒利", ""] };
+const TIER = { giant: "出征巨物", legend: "出征傳說", king: "出征之王" };
+let fish = [], region = "全部";
+const $ = (id) => document.getElementById(id);
+
+function card(f) {
+  const chips = [`<span class="chip">${f.region}</span>`, `<span class="chip">${f.rarity}</span>`];
+  if (f.expedition) chips.push(`<span class="chip hot">${TIER[f.expedition] || "出征"}</span>`);
+  f.flags.forEach(k => FLAG[k] && chips.push(`<span class="chip ${FLAG[k][1]}">${FLAG[k][0]}</span>`));
+  return `<article class="tag">
+    <div class="pic">${f.img ? `<img class="px" src="img/fish/${f.id}.png" alt="${f.name}" loading="lazy"><button type="button" class="view3d" data-id="${f.id}" aria-label="看${f.name}的 3D 模型"></button><span class="hint3d">3D</span>` : ""}</div>
+    <h3>${f.name}</h3><p class="size">${f.min}–${f.max} cm</p>
+    <div class="chips">${chips.join("")}</div>
+    ${f.desc ? `<p class="desc">${f.desc}</p>` : ""}
+  </article>`;
+}
+function render() {
+  const q = $("q").value.trim(), r = $("rarity").value;
+  const list = fish.filter(f => (region === "全部" || f.region === region) && (!r || f.rarity === r) && (!q || (f.full + f.desc).includes(q)));
+  $("grid").innerHTML = list.map(card).join("");
+  $("count").textContent = `${list.length} / ${fish.length} 種`;
+  $("empty").hidden = list.length > 0;
+}
+function regionsUI() {
+  const names = ["全部", ...new Set(fish.map(f => f.region))];
+  $("regions").innerHTML = names.map(n => `<button type="button" aria-pressed="${n === region}">${n}</button>`).join("");
+  $("regions").querySelectorAll("button").forEach(b => b.onclick = () => { region = b.textContent; regionsUI(); render(); });
+}
+$("q").oninput = render; $("rarity").onchange = render;
+$("reset").onclick = () => { region = "全部"; $("q").value = ""; $("rarity").value = ""; regionsUI(); render(); };
+
+Promise.all([fetch("data/fish.json").then(r => r.json()), fetch("data/legends.json").then(r => r.json())]).then(([f, l]) => {
+  fish = f;
+  const byId = Object.fromEntries(f.map(x => [x.id, x]));
+  regionsUI(); render();
+  $("legends").innerHTML = l.map(x => `<div class="legend"><img class="px" src="img/fish/${x.species}.png" alt=""><h3>${x.name}</h3><p>${x.region}・${byId[x.species]?.name || ""}</p></div>`).join("");
+}).catch(() => { $("grid").innerHTML = '<p class="empty">圖鑑資料讀不到，重新整理一次試試。</p>'; });
+</script>
+<script type="module">
+import { createViewer } from "./viewer.js?v=10";
+const dlg = document.getElementById("v3d"), viewer = createViewer(document.getElementById("v3dCanvas"));
+let data = null;
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".view3d"); if (!b) return;
+  data ||= await fetch("data/fish.json").then(r => r.json());
+  const f = data.find(x => x.id === b.dataset.id);
+  document.getElementById("v3dTitle").textContent = f.name;
+  document.getElementById("v3dSub").textContent = `${f.region}・${f.min}–${f.max} cm`;
+  dlg.showModal(); viewer.start(); const m = `models/fish/${f.id}`;
+  viewer.show({ fish: f.swim ? { body: `${m}_body.json`, tail: `${m}_tail.json`, mid: f.mid ? `${m}_mid.json` : null, parts: `${m}_parts.json` } : { whole: `${m}.json` } }, { yaw: 25 });
+});
+document.getElementById("v3dClose").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { if (!dlg.open) viewer.stop(); });  // 快速關了又開時，不要把新的停掉
+</script>
+</body>
+</html>

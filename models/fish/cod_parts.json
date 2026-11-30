@@ -1,0 +1,11 @@
+{
+  "id": "cod",
+  "pivot": [
+    4,
+    8.0,
+    8
+  ],
+  "tail_swing": 24,
+  "tail_speed": 1.0,
+  "body_counter": 0.2
+}

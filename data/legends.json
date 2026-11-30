@@ -1,0 +1,27 @@
+[
+ {
+  "name": "瀑潭老苦花",
+  "species": "shovel_jaw",
+  "region": "台灣溪流"
+ },
+ {
+  "name": "湖之主・大鯰",
+  "species": "biwa_catfish",
+  "region": "日本與北國淡水"
+ },
+ {
+  "name": "黑水河的老皮拉魯庫",
+  "species": "arapaima",
+  "region": "亞馬遜"
+ },
+ {
+  "name": "浪岩下的老銀嘴",
+  "species": "stone_bream",
+  "region": "磯釣與礁區"
+ },
+ {
+  "name": "燈塔下的浪人王",
+  "species": "gt",
+  "region": "外海"
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "hammerhead",
+  "pivot": [
+    -7,
+    8.25,
+    8
+  ],
+  "tail_swing": 22,
+  "tail_speed": 0.95,
+  "body_counter": 0.32
+}

@@ -1,0 +1,82 @@
+/* 子頁面共用(首頁的樣式寫在 index.html 裡，顏色和字型跟這裡一致) */
+@font-face {
+  font-family: "Cubic 11";
+  src: url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --sky: #cfe6ea;
+  --surface: #2a8c99;
+  --mid: #1b5c70;
+  --deep: #0d2c40;
+  --abyss: #071a28;
+  --foam: #f2faf7;
+  --bobber: #f04a2a;
+  --ink: #12303d;
+  --gold: #ffd56a;
+  --muted: rgba(242, 250, 247, .78);
+  --pixel: "Cubic 11", "Noto Sans TC", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Noto Sans TC", system-ui, sans-serif; font-size: 17px; line-height: 1.75;
+  color: var(--foam); background: linear-gradient(180deg, var(--mid) 0, var(--deep) 900px, var(--abyss) 2600px) fixed;
+  min-height: 100vh;
+}
+img.px { image-rendering: pixelated; image-rendering: crisp-edges; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--bobber); outline-offset: 3px; }
+
+/* 頂部導覽：水面那條線 */
+.top {
+  display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap;
+  padding: 14px 6vw; background: var(--sky); color: var(--ink);
+  border-bottom: 8px solid var(--surface);
+}
+.top .home { font-family: var(--pixel); font-size: 24px; text-decoration: none; margin-right: auto; }
+.top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; padding: 6px 2px; border-bottom: 3px solid transparent; }
+.top nav a[aria-current="page"] { border-bottom-color: var(--bobber); }
+.top nav a:hover { border-bottom-color: var(--ink); }
+
+.page { padding: 56px 6vw 96px; max-width: 1320px; }
+h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.1; margin: 0 0 14px; }
+h2 { font-family: var(--pixel); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); margin: 64px 0 14px; }
+.lead { max-width: 36em; color: var(--muted); margin: 0 0 32px; }
+
+/* 紀錄牌(跟首頁同一種) */
+.tag {
+  position: relative; background: var(--foam); color: var(--ink);
+  padding: 22px 18px 16px;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+}
+.tag::before {
+  content: ""; position: absolute; top: 8px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: var(--mid);
+}
+.chip { display: inline-block; font-size: 12px; line-height: 1.6; padding: 1px 7px; background: var(--sky); color: var(--ink); }
+.chip.hot { background: var(--bobber); color: #fff; }
+.chip.warn { background: #ffe1a1; }
+
+footer { padding: 40px 6vw 64px; font-size: 14px; color: rgba(242, 250, 247, .55); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 3D 預覽視窗 */
+.view3d { all: unset; position: absolute; inset: 0; cursor: zoom-in; }
+.view3d:focus-visible { outline: 3px solid var(--bobber); outline-offset: -3px; }
+.pic { position: relative; }
+.hint3d { position: absolute; right: 10px; top: 10px; font-size: 11px; padding: 0 6px; background: var(--ink); color: var(--foam); font-family: var(--pixel); }
+dialog.v3d { width: min(880px, 94vw); padding: 0; border: 3px solid var(--ink); background: radial-gradient(ellipse at 50% 30%, #e9f6f4 0%, var(--sky) 55%, #9fcad3 100%); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+dialog.v3d::backdrop { background: rgba(7, 26, 40, .72); }
+dialog.v3d canvas { display: block; width: 100%; height: min(62vh, 520px); cursor: grab; touch-action: none; }
+dialog.v3d canvas:active { cursor: grabbing; }
+.v3d-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px; background: var(--foam); border-top: 3px solid var(--ink); }
+.v3d-bar h2 { font-family: var(--pixel); font-weight: 400; font-size: 24px; margin: 0; }
+.v3d-bar .sub { font-size: 14px; color: #3e6170; }
+.v3d-bar .close { margin-left: auto; font: 500 15px "Noto Sans TC"; background: var(--ink); color: var(--foam); border: 0; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.v3d-hint { position: absolute; left: 14px; top: 12px; font-size: 13px; color: #3e6170; pointer-events: none; }
+.v3d-wrap { position: relative; }
+.acc { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.acc span { font-size: 13px; color: #3e6170; align-self: center; margin-right: 4px; }
+.acc button { font: 14px "Noto Sans TC"; background: #fff; color: var(--ink); border: 2px solid var(--ink); padding: 4px 10px; min-height: 36px; cursor: pointer; }
+.acc button[aria-pressed="true"] { background: var(--gold); }

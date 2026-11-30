@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealFishing 擬真釣魚伺服器</title>
+<meta name="description" content="Minecraft 擬真釣魚伺服器：91 種魚、自己組釣竿、看得到魚來咬餌，每晚外海出征。不用裝模組。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: "Cubic 11";
+  src: url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --sky: #cfe6ea;
+  --sky-low: #e6f3f2;
+  --surface: #2a8c99;
+  --mid: #1b5c70;
+  --deep: #0d2c40;
+  --abyss: #071a28;
+  --foam: #f2faf7;
+  --bobber: #f04a2a;
+  --ink: #12303d;
+  --pixel: "Cubic 11", "Noto Sans TC", sans-serif;
+  --body: "Noto Sans TC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--foam);
+  background: linear-gradient(180deg, var(--surface) 0, var(--mid) 900px, var(--deep) 2200px, var(--abyss) 3600px);
+}
+img.px { image-rendering: pixelated; image-rendering: crisp-edges; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--bobber); outline-offset: 3px; }
+
+/* ---------- 水面以上 ---------- */
+.hero { position: relative; min-height: 100vh; overflow: hidden; }
+.sky {
+  position: relative;
+  height: 46vh; min-height: 330px;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-low) 100%);
+  color: var(--ink);
+  padding: 7vh 6vw 0;
+}
+.sitenav { position: absolute; top: 18px; right: 6vw; display: flex; gap: 6px 20px; flex-wrap: wrap; font-size: 16px; z-index: 3; }
+.sitenav a { color: var(--ink); text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; }
+.sitenav a:hover { border-bottom-color: var(--bobber); }
+.petrow { display: flex; flex-wrap: wrap; align-items: end; gap: 28px; }
+.petrow img { height: clamp(110px, 14vw, 170px); width: auto; }
+.more a { color: var(--foam); }
+.sky h1 {
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: clamp(44px, 8.5vw, 112px);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.sky .tagline {
+  font-family: var(--pixel);
+  font-size: clamp(18px, 2.4vw, 28px);
+  margin: 18px 0 0;
+}
+.join {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  margin-top: 28px;
+}
+.ip {
+  font-family: var(--pixel);
+  font-size: 22px;
+  background: var(--foam);
+  border: 3px solid var(--ink);
+  padding: 8px 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.copy {
+  font: inherit; font-family: var(--pixel); font-size: 20px;
+  color: #fff; background: var(--bobber);
+  border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; cursor: pointer;
+}
+.copy:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.status { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.status .dot { width: 10px; height: 10px; background: #8a9aa0; }
+.status.on .dot { background: #2fa84f; }
+
+/* 水面那一條像素波浪 */
+.waterline {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 16px;
+  background:
+    linear-gradient(90deg, var(--surface) 50%, transparent 50%) 0 8px / 32px 8px repeat-x,
+    linear-gradient(var(--surface), var(--surface)) 0 16px / 100% 8px no-repeat;
+}
+.water { position: relative; height: 54vh; min-height: 380px; }
+.water::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px);
+  pointer-events: none;
+}
+
+/* 釣線、浮標、鉤 */
+.line { position: absolute; width: 2px; background: rgba(18,48,61,.75); left: 64%; }
+.line.above { top: -46vh; height: 46vh; transform-origin: bottom; }
+.bobber {
+  position: absolute; left: calc(64% - 9px); top: -22px; width: 20px; height: 34px;
+  background: linear-gradient(var(--bobber) 0 55%, var(--foam) 55%);
+  border: 3px solid var(--ink);
+}
+.line.below { top: 12px; height: 150px; background: rgba(242,250,247,.35); width: 1px; }
+.hook { position: absolute; left: calc(64% - 6px); top: 158px; width: 12px; height: 12px; border: 2px solid var(--foam); border-top: 0; border-left: 0; }
+
+.swimmer { position: absolute; left: 0; will-change: transform; transform: translateX(-400px); }
+.swimmer img { display: block; height: auto; }
+.flip img { transform: scaleX(-1); }
+
+.dive {
+  position: absolute; z-index: 2; left: 6vw; bottom: 28px;
+  font-size: 15px; color: var(--foam); text-decoration: none;
+  border-bottom: 2px solid rgba(242,250,247,.5);
+}
+
+/* ---------- 水面以下 ---------- */
+main { position: relative; }
+section { position: relative; padding: 96px 6vw 96px 14vw; }
+.depth {
+  position: absolute; left: 6vw; top: 104px;
+  font-family: var(--pixel); font-size: 15px; color: rgba(242,250,247,.55);
+}
+.depth::after {
+  content: ""; position: absolute; left: 4px; top: 30px; width: 2px; height: 120px;
+  background: repeating-linear-gradient(180deg, rgba(242,250,247,.35) 0 6px, transparent 6px 12px);
+}
+h2 {
+  font-family: var(--pixel); font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 52px); line-height: 1.15;
+  margin: 0 0 20px; max-width: 18em;
+}
+.lead { max-width: 34em; margin: 0 0 40px; color: rgba(242,250,247,.88); }
+
+.ways { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1100px; }
+.ways h3 { font-family: var(--pixel); font-weight: 400; font-size: 24px; margin: 0 0 8px; }
+.ways p { margin: 0; color: rgba(242,250,247,.82); max-width: 24em; }
+
+/* 魚類圖鑑：掛在線上的紀錄牌 */
+.tags { display: flex; flex-wrap: wrap; gap: 44px 28px; max-width: 1180px; }
+.tag {
+  position: relative; width: 236px;
+  background: var(--foam); color: var(--ink);
+  padding: 22px 18px 16px;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+}
+.tag::before {
+  content: ""; position: absolute; top: 8px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: var(--mid);
+}
+.tag .pic { height: 92px; display: flex; align-items: center; justify-content: center; margin: 6px 0 10px; }
+.tag .pic img { max-width: 200px; max-height: 88px; }
+.tag h3 { font-family: var(--pixel); font-weight: 400; font-size: 21px; margin: 0; }
+.tag .size { font-size: 14px; margin: 2px 0 0; color: #3e6170; }
+.tag .where { position: absolute; right: 12px; bottom: 12px; font-size: 12px; padding: 1px 7px; background: var(--sky); }
+.tag.boss .where { background: var(--bobber); color: #fff; }
+.more { margin-top: 36px; color: rgba(242,250,247,.75); }
+
+/* 出征 */
+.expedition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: center; max-width: 1200px; }
+.expedition img { width: 100%; max-width: 640px; }
+.when { font-family: var(--pixel); font-size: 26px; margin: 0 0 14px; color: #ffd56a; }
+.expedition ul { padding-left: 1.2em; margin: 0; color: rgba(242,250,247,.86); }
+
+/* 怎麼加入：真的是一步一步 */
+ol.steps { list-style: none; padding: 0; margin: 0; max-width: 40em; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 0; border-top: 1px dashed rgba(242,250,247,.25); }
+ol.steps li::before { content: counter(s); font-family: var(--pixel); font-size: 26px; color: var(--bobber); line-height: 1.2; }
+code { font-family: var(--pixel); background: rgba(242,250,247,.12); padding: 1px 6px; }
+
+/* 更新紀錄 */
+.log { max-width: 46em; margin: 0; padding: 0; list-style: none; border-left: 2px solid rgba(242,250,247,.3); }
+.log li { position: relative; padding: 0 0 22px 26px; }
+.log li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; background: var(--abyss); border: 2px solid rgba(242,250,247,.6); }
+.log .v { font-family: var(--pixel); font-size: 19px; margin-right: 10px; }
+.log .state { font-size: 12px; padding: 1px 7px; background: rgba(255,213,106,.18); color: #ffd56a; margin-right: 8px; white-space: nowrap; }
+.log li.live::before { background: #2fa84f; border-color: #2fa84f; }
+.log li.live .state { background: rgba(47,168,79,.2); color: #7be39a; }
+
+/* 往下滑時背景游過的魚，跟著水深換 */
+.deepfish { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+main > section { z-index: 1; }
+.bubble { position: absolute; width: 6px; height: 6px; border: 2px solid rgba(242,250,247,.8); pointer-events: none; }
+.deepfish .swimmer { opacity: .4; }
+main, footer { position: relative; z-index: 1; }
+.gauge {
+  position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 2;
+  font-family: var(--pixel); text-align: right; color: var(--foam);
+  opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+.gauge.show { opacity: 1; }
+.gauge .m { font-size: 30px; line-height: 1; }
+.gauge .zone { font-size: 14px; color: rgba(242,250,247,.7); margin-top: 6px; }
+.gauge .bar { width: 6px; height: 160px; margin: 12px 0 0 auto; background: rgba(242,250,247,.15); position: relative; }
+.gauge .bar i { position: absolute; left: 0; right: 0; top: 0; background: #ffd56a; }
+footer { padding: 60px 6vw 80px 14vw; font-size: 14px; color: rgba(242,250,247,.55); }
+
+@media (max-width: 760px) {
+  .gauge { top: auto; bottom: 14px; transform: none; right: 12px; }
+  .gauge .bar { display: none; }
+  .gauge .m { font-size: 22px; }
+  section, footer { padding-left: 6vw; }
+  .depth { position: static; display: block; margin-bottom: 10px; }
+  .depth::after { display: none; }
+  .expedition { grid-template-columns: 1fr; }
+  .line, .bobber, .hook { left: 78%; }
+  .bobber { left: calc(78% - 9px); } .hook { left: calc(78% - 6px); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sky">
+    <nav class="sitenav" aria-label="網站"><a href="fish.html">魚類圖鑑</a><a href="pets.html">寵物</a><a href="updates.html">更新紀錄</a></nav>
+    <h1>RealFishing</h1>
+    <p class="tagline">在 Minecraft 裡，認真釣一條魚。</p>
+    <div class="join">
+      <span class="ip" id="ip">letsgoooo.lets.game</span>
+      <button class="copy" id="copy" type="button">複製位址</button>
+      <span class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">正在查伺服器狀態</span></span>
+    </div>
+    <div class="waterline"></div>
+  </div>
+  <div class="water" id="water" aria-hidden="true">
+    <div class="line above"></div>
+    <div class="bobber" id="bobber"></div>
+    <div class="line below"></div>
+    <div class="hook"></div>
+  </div>
+  <a class="dive" href="#how">往下看看水裡有什麼</a>
+</header>
+
+<div class="gauge" id="gauge" aria-hidden="true"><div class="m" id="gm">水深 0 m</div><div class="zone" id="gz">淺水</div><div class="bar"><i id="gb"></i></div></div>
+
+<main>
+  <div class="deepfish" id="deepfish" aria-hidden="true"></div>
+  <section id="how">
+    <span class="depth">水深 2 m</span>
+    <h2>這裡的釣魚跟原版不一樣</h2>
+    <p class="lead">不是按右鍵等泡泡。你要選對地方、對的時間、對的餌，魚上鉤之後還要跟牠拔河。用原版 Java 版就能進來，不用裝模組。</p>
+    <div class="ways">
+      <div>
+        <h3>看得到魚來咬餌</h3>
+        <p>水裡是會擺尾、會成群、會怕人的 3D 魚。牠們會游過來試探你的餌，咬下去，或者被你嚇跑。</p>
+      </div>
+      <div>
+        <h3>天氣、水溫、潮汐都算數</h3>
+        <p>91 種魚各有脾氣。水太冷吳郭魚躲起來不咬，退潮時紅槽才出來，下雨天鯰魚特別活躍。</p>
+      </div>
+      <div>
+        <h3>上鉤後才是重點</h3>
+        <p>盯著張力條，用滾輪調洩力。太緊會斷線，太鬆拉不動。大魚會衝、會鑽礁石、會跳出水面。</p>
+      </div>
+      <div>
+        <h3>竿子自己組</h3>
+        <p>竿身、捲線器、線、導環、握把，上百種零件自由搭。換了零件，手上的 3D 釣竿長相也跟著變。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fish">
+    <span class="depth">水深 18 m</span>
+    <h2>91 種魚，從溪流到外海</h2>
+    <p class="lead">台灣溪流、日本湖區、北國冷水、亞馬遜、紅樹林、礁岩、外海。每一條都是遊戲裡的 3D 模型。</p>
+    <div class="tags">
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/tilapia.png" alt="吳郭魚"></div><h3>吳郭魚</h3><p class="size">15–45 cm</p><span class="where">湖泊池塘</span></article>
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/acrossocheilus.png" alt="台灣石𩾷"></div><h3>台灣石𩾷</h3><p class="size">10–30 cm</p><span class="where">台灣溪流</span></article>
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/ayu.png" alt="香魚"></div><h3>香魚</h3><p class="size">12–30 cm</p><span class="where">日本溪流</span></article>
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/bass.png" alt="大口黑鱸"></div><h3>大口黑鱸</h3><p class="size">25–70 cm</p><span class="where">湖泊池塘</span></article>
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/carp.png" alt="鯉魚"></div><h3>鯉魚</h3><p class="size">30–90 cm</p><span class="where">湖泊池塘</span></article>
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/gt.png" alt="浪人鰺"></div><h3>浪人鰺</h3><p class="size">60–170 cm</p><span class="where">礁岩外海</span></article>
+      <article class="tag"><div class="pic"><img class="px" src="img/fish/arapaima.png" alt="巨骨舌魚"></div><h3>巨骨舌魚</h3><p class="size">100–300 cm</p><span class="where">亞馬遜</span></article>
+      <article class="tag boss"><div class="pic"><img class="px" src="img/fish/bluefin_tuna.png" alt="黑鮪魚"></div><h3>黑鮪魚</h3><p class="size">120–300 cm</p><span class="where">出征限定</span></article>
+    </div>
+    <p class="more"><a href="fish.html">看完整的 91 種魚</a>，可以按地區、稀有度找。</p>
+  </section>
+
+  <section id="expedition">
+    <span class="depth">水深 120 m</span>
+    <div class="expedition">
+      <div>
+        <h2>每天晚上，出海釣巨物</h2>
+        <p class="when">18:00–21:00 港口集合</p>
+        <ul>
+          <li>找船長老蔡報名，坐船到外海。</li>
+          <li>拖釣、撒魚漿、底釣，竿架上鉤的是鯊魚、黑鮪、旗魚。</li>
+          <li>坐上戰鬥椅抽收，夥伴抓線、上手鉤。人不夠，NPC 會補位。</li>
+          <li>釣上來可以帶回家做標本，或者放流換獎金。</li>
+        </ul>
+      </div>
+      <img class="px" src="img/fish/great_white.png" alt="大白鯊">
+    </div>
+  </section>
+
+  <section id="pets">
+    <span class="depth">水深 200 m</span>
+    <h2>14 隻寵物陪你釣</h2>
+    <p class="lead">去牠的地盤，連續幾天餵牠愛吃的魚，牠就跟你走。每隻有一個幫忙釣魚的小能力：柴犬幫你顧竿架，翠鳥停在竿尖先替你發現咬口。</p>
+    <div class="petrow">
+      <img class="px" src="img/pets/shiba_dressed.png" alt="戴草帽的柴犬">
+      <img class="px" src="img/pets/kingfisher.png" alt="翠鳥">
+      <img class="px" src="img/pets/pier_cat.png" alt="碼頭橘貓">
+      <img class="px" src="img/pets/harbor_seal_dressed.png" alt="戴墨鏡的小斑海豹">
+    </div>
+    <p class="more"><a href="pets.html">看全部寵物</a></p>
+  </section>
+
+  <section id="join">
+    <span class="depth">水深 300 m</span>
+    <h2>怎麼加入</h2>
+    <ol class="steps">
+      <li><div>打開 Minecraft Java 版，進入「多人遊戲」。</div></li>
+      <li><div>新增伺服器，位址填 <code>letsgoooo.lets.game</code>。</div></li>
+      <li><div>進去時問你要不要下載材質包，選「是」。背景音樂另外問，想聽再下載。</div></li>
+      <li><div>第一次上線會到教學館，跟著 10 站走完就會了。</div></li>
+    </ol>
+  </section>
+
+  <section id="updates">
+    <span class="depth">水深 600 m</span>
+    <h2>更新紀錄</h2>
+    <p class="lead">黃色是已經做好、正在測試，測完就上線。綠色是現在伺服器上的版本。</p>
+    <ul class="log">
+      <li><span class="v">2.57</span><span class="state">測試中</span>寵物：14 隻，去牠的地盤餵魚收服，每隻有一個幫忙釣魚的小能力。</li>
+      <li><span class="v">2.56</span><span class="state">測試中</span>傳說魚王：收集線索，推理出牠什麼時候、在哪裡出現。</li>
+      <li><span class="v">2.55</span><span class="state">測試中</span>釣魚手札：釣越多，每種魚的筆記寫得越完整。</li>
+      <li><span class="v">2.54</span><span class="state">測試中</span>把魚丟在地上會活蹦亂跳，跳回水裡就游走了。</li>
+      <li><span class="v">2.49–2.53</span><span class="state">測試中</span>照現實重做魚的習性：水溫、季節、潮汐、硬拉、黑鮪季配額。</li>
+      <li><span class="v">2.45–2.48</span><span class="state">測試中</span>搏魚手感重調、魚護、快遞、釣魚之路。</li>
+      <li class="live"><span class="v">2.44</span><span class="state">伺服器上</span>外海出征、3D 釣竿、道具圖示、背景音樂可選下載。</li>
+    </ul>
+    <p class="more"><a href="updates.html">看全部更新紀錄</a></p>
+  </section>
+</main>
+
+<footer>RealFishing 是一個私人的 Minecraft 伺服器插件，和朋友一起玩。</footer>
+
+<script>
+const IP = "letsgoooo.lets.game";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.getElementById("copy").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  try { await navigator.clipboard.writeText(IP); btn.textContent = "已複製"; }
+  catch { btn.textContent = "請手動複製"; }
+  setTimeout(() => (btn.textContent = "複製位址"), 2000);
+});
+
+(async () => {
+  const box = document.getElementById("status"), text = document.getElementById("statusText");
+  try {
+    const r = await fetch("https://api.mcstatus.io/v2/status/java/" + IP);
+    const s = await r.json();
+    if (s.online) { box.classList.add("on"); text.textContent = `開著，${s.players.online} 人在線`; }
+    else text.textContent = "伺服器現在沒開";
+  } catch { text.textContent = "查不到伺服器狀態"; }
+})();
+
+// ---------- 魚 ----------
+// 每條魚是一個 .swimmer：left:0，用 translateX 移動；圖片朝右，.flip 讓牠朝左。
+function makeFish(container, f, w, top) {
+  const el = document.createElement("div");
+  el.className = "swimmer";
+  el.innerHTML = `<img class="px" src="img/fish/${f}.png" width="${w}" alt="">`;
+  el.style.top = top + "px";
+  container.appendChild(el);
+  return el;
+}
+function cross(el, container, w, dir, duration, opts = {}) {
+  el.classList.toggle("flip", dir < 0);
+  const W = container.clientWidth;
+  const from = dir > 0 ? -w - 40 : W + 40, to = dir > 0 ? W + 40 : -w - 40;
+  return el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
+    { duration, easing: "linear", fill: "backwards", ...opts });
+}
+
+// 嚇跑：往遠離滑鼠的方向衝出去，冒幾個泡泡
+function flee(el, px, py) {
+  if (el._fleeing || !el.isConnected) return;
+  el._fleeing = true;
+  const box = el.parentElement, cb = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const x = r.left - cb.left, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const dir = cx < px ? -1 : 1;
+  const dy = (cy < py ? -1 : 1) * (30 + Math.random() * 40);
+  el.getAnimations().forEach(a => a.cancel());
+  if (el._onFlee) el._onFlee();
+  el.classList.toggle("flip", dir < 0);
+  const to = dir > 0 ? box.clientWidth + 60 : -r.width - 60;
+  bubbles(box, (dir > 0 ? r.left : r.right) - cb.left, cy - cb.top);
+  const a = el.animate([{ transform: `translate(${x}px, 0)` }, { transform: `translate(${to}px, ${dy}px)` }],
+    { duration: 650 + Math.abs(to - x) * 0.35, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" });
+  a.onfinish = () => { el.remove(); if (el._respawn) setTimeout(el._respawn, 2500 + Math.random() * 3000); };
+}
+function bubbles(box, x, y) {
+  for (let i = 0; i < 5; i++) {
+    const b = document.createElement("div");
+    b.className = "bubble";
+    b.style.left = x + (Math.random() * 20 - 10) + "px";
+    b.style.top = y + (Math.random() * 16 - 8) + "px";
+    box.appendChild(b);
+    b.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: `translateY(${-40 - Math.random() * 40}px)`, opacity: 0 }],
+      { duration: 700 + Math.random() * 400, easing: "ease-out", fill: "forwards" }).onfinish = () => b.remove();
+  }
+}
+// 點到魚，或滑鼠很快掠過牠旁邊，魚就嚇跑
+function scare(px, py) {
+  document.querySelectorAll(".swimmer").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.right < 0 || r.left > innerWidth) return;
+    const near = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2)) < Math.max(80, r.width / 2);
+    if (near) flee(el, px, py);
+  });
+}
+let last = null;
+addEventListener("pointerdown", e => scare(e.clientX, e.clientY));
+addEventListener("pointermove", e => {
+  const now = performance.now();
+  if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) / Math.max(1, now - last.t) > 1.2) scare(e.clientX, e.clientY);
+  last = { x: e.clientX, y: e.clientY, t: now };
+}, { passive: true });
+
+// 水面下的魚：從兩側游過，被嚇跑後過幾秒再游回來
+const water = document.getElementById("water");
+const school = [
+  { f: "carp", w: 150, y: 0.55, d: 26000, dir: 1, delay: 0 },
+  { f: "ayu", w: 90, y: 0.30, d: 17000, dir: -1, delay: 3000 },
+  { f: "bass", w: 120, y: 0.72, d: 21000, dir: -1, delay: 8000 },
+  { f: "arapaima", w: 300, y: 0.86, d: 38000, dir: 1, delay: 12000 },
+  { f: "acrossocheilus", w: 80, y: 0.42, d: 15000, dir: 1, delay: 16000 },
+];
+function swim(s, delay = s.delay) {
+  const w = Math.round(s.w * Math.min(1, water.clientWidth / 1200) ** 0.5);
+  const el = makeFish(water, s.f, w, s.y * water.clientHeight - 30);
+  el._respawn = () => swim(s, 0);
+  if (reduce) { el.style.transform = `translateX(${water.clientWidth * (0.15 + Math.random() * 0.6)}px)`; return; }
+  cross(el, water, w, s.dir, s.d, { delay, iterations: Infinity });
+}
+school.forEach(s => swim(s));
+
+// 咬口：吳郭魚游到鉤子，試探兩下，浮標沉兩下，轉身游走
+const bobber = document.getElementById("bobber");
+function nibble(delay = 1500) {
+  if (reduce) return;
+  const hookX = water.clientWidth * (innerWidth <= 760 ? 0.78 : 0.64);
+  const el = makeFish(water, "tilapia", 96, 128);
+  el._respawn = () => nibble(0);
+  const nose = hookX - 96;
+  el.animate([
+    { transform: `translateX(-140px)`, offset: 0 },
+    { transform: `translateX(${nose - 30}px)`, offset: 0.45 },
+    { transform: `translateX(${nose}px)`, offset: 0.55 },
+    { transform: `translateX(${nose - 14}px)`, offset: 0.62 },
+    { transform: `translateX(${nose}px)`, offset: 0.7 },
+    { transform: `translateX(${nose - 40}px) scaleX(-1)`, offset: 0.76 },
+    { transform: `translateX(-140px) scaleX(-1)`, offset: 1 },
+  ], { duration: 9000, delay, iterations: Infinity, easing: "ease-in-out", fill: "backwards" });
+  const b = bobber.animate([
+    { transform: "translateY(0)", offset: 0 }, { transform: "translateY(0)", offset: 0.54 },
+    { transform: "translateY(10px)", offset: 0.57 }, { transform: "translateY(0)", offset: 0.61 },
+    { transform: "translateY(14px)", offset: 0.69 }, { transform: "translateY(0)", offset: 0.74 },
+    { transform: "translateY(0)", offset: 1 },
+  ], { duration: 9000, delay, iterations: Infinity });
+  el._onFlee = () => b.cancel();
+}
+nibble();
+
+// ---------- 往下滑：水深跟著變 ----------
+const ZONES = [
+  { upTo: 10, name: "淺水：溪流、湖、池塘", fish: [["tilapia", 100], ["ayu", 90], ["acrossocheilus", 84], ["carp", 140], ["bass", 120], ["sardine", 70]] },
+  { upTo: 60, name: "礁岩、近海", fish: [["red_seabream", 120], ["parrotfish", 120], ["horse_mackerel", 90], ["mackerel", 100], ["gt", 200], ["moray", 220], ["bigfin_squid", 110]] },
+  { upTo: 250, name: "外海", fish: [["skipjack", 130], ["yellowfin", 220], ["mahi", 220], ["bluefin_tuna", 300], ["sailfish", 380], ["blue_shark", 360], ["giant_grouper", 260]] },
+  { upTo: Infinity, name: "深海", fish: [["hairtail", 260], ["cod", 130], ["hammerhead", 380], ["black_marlin", 420], ["great_white", 460]] },
+];
+const mainEl = document.querySelector("main");
+const anchors = () => {
+  const pts = [[mainEl.offsetTop, 0]];
+  [["how", 2], ["fish", 18], ["expedition", 120], ["join", 300], ["updates", 600]].forEach(([id, d]) => pts.push([mainEl.offsetTop + document.getElementById(id).offsetTop, d]));
+  pts.push([document.documentElement.scrollHeight, 800]);
+  return pts;
+};
+let pts = anchors();
+addEventListener("resize", () => (pts = anchors()));
+const depthAt = (y) => {
+  if (y <= pts[0][0]) return 0;
+  for (let i = 1; i < pts.length; i++)
+    if (y <= pts[i][0]) { const [y0, d0] = pts[i - 1], [y1, d1] = pts[i]; return d0 + (d1 - d0) * (y - y0) / (y1 - y0); }
+  return 800;
+};
+const zoneAt = (d) => ZONES.find(z => d < z.upTo);
+const gauge = document.getElementById("gauge"), gm = document.getElementById("gm"), gz = document.getElementById("gz"), gb = document.getElementById("gb");
+function onScroll() {
+  const d = depthAt(scrollY + innerHeight / 2);
+  gauge.classList.toggle("show", scrollY > innerHeight * 0.6);
+  gm.textContent = `水深 ${Math.round(d)} m`;
+  gz.textContent = zoneAt(d).name;
+  gb.style.height = Math.min(100, d / 8) + "%";
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// 魚生在頁面裡「那個水深的位置」，跟著頁面一起捲，不會黏在螢幕上
+const layer = document.getElementById("deepfish");
+function spawnDeep() {
+  if (reduce || layer.querySelectorAll(".swimmer").length >= 5) return;
+  const top = mainEl.offsetTop, viewTop = scrollY - top;
+  if (viewTop + innerHeight < 120) return;
+  const y = Math.max(40, viewTop + innerHeight * (0.1 + Math.random() * 0.8));
+  if (y > mainEl.offsetHeight - 80) return;
+  const pool = zoneAt(depthAt(top + y)).fish;
+  const [f, base] = pool[Math.floor(Math.random() * pool.length)];
+  const w = Math.round(base * Math.min(1, innerWidth / 1200) ** 0.5);
+  const el = makeFish(layer, f, w, y);
+  cross(el, layer, w, Math.random() < 0.5 ? 1 : -1, 12000 + w * 30 + Math.random() * 6000, { fill: "both" }).onfinish = () => el.remove();
+}
+setInterval(spawnDeep, 1500);
+</script>
+</body>
+</html>

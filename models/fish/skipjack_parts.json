@@ -1,0 +1,11 @@
+{
+  "id": "skipjack",
+  "pivot": [
+    4,
+    8.0,
+    8
+  ],
+  "tail_swing": 12,
+  "tail_speed": 1.8,
+  "body_counter": 0.1
+}

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "otter",
+  "name": "小爪水獺",
+  "where": "台灣溪流",
+  "food": "粗首馬口鱲",
+  "ability": "附近有魚群時會轉頭看那個方向，偶爾自己抓一條小魚送你。",
+  "kind": "walk",
+  "parts": [
+   "otter_body.json",
+   "otter_head.json",
+   "otter_tail.json",
+   "otter_leg_bl.json",
+   "otter_leg_br.json",
+   "otter_leg_fl.json",
+   "otter_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "shiba",
+  "name": "柴犬",
+  "where": "跟漁港的 NPC 領養",
+  "food": "",
+  "ability": "顧竿架：竿架有魚咬時汪汪叫，轉頭看那根竿子。",
+  "kind": "walk",
+  "parts": [
+   "shiba_body.json",
+   "shiba_head.json",
+   "shiba_tail.json",
+   "shiba_leg_bl.json",
+   "shiba_leg_br.json",
+   "shiba_leg_fl.json",
+   "shiba_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "capybara",
+  "name": "水豚",
+  "where": "亞馬遜",
+  "food": "大蓋巨脂鯉",
+  "ability": "在牠旁邊釣魚，魚比較不怕人。",
+  "kind": "walk",
+  "parts": [
+   "capybara_body.json",
+   "capybara_head.json",
+   "capybara_tail.json",
+   "capybara_leg_bl.json",
+   "capybara_leg_br.json",
+   "capybara_leg_fl.json",
+   "capybara_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "pier_cat",
+  "name": "碼頭橘貓",
+  "where": "漁港",
+  "food": "竹筴魚",
+  "ability": "叼回你丟在地上的魚；坐在營火旁邊時你回血比較快。",
+  "kind": "walk",
+  "parts": [
+   "pier_cat_body.json",
+   "pier_cat_head.json",
+   "pier_cat_tail.json",
+   "pier_cat_leg_bl.json",
+   "pier_cat_leg_br.json",
+   "pier_cat_leg_fl.json",
+   "pier_cat_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "seagull",
+  "name": "胖海鷗",
+  "where": "出征的船上",
+  "food": "沙丁魚",
+  "ability": "在海上會飛到魚群上方盤旋，跟著海鳥就找得到魚。",
+  "kind": "fly",
+  "parts": [
+   "seagull_body.json",
+   "seagull_head.json",
+   "seagull_tail.json",
+   "seagull_leg_l.json",
+   "seagull_leg_r.json",
+   "seagull_wing_l.json",
+   "seagull_wing_r.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "kingfisher",
+  "name": "翠鳥",
+  "where": "台灣溪流、湖邊",
+  "food": "台灣縱紋鱲",
+  "ability": "停在你的竿尖，有魚咬餌時牠先嚇得飛走，比浮標還早一點。",
+  "kind": "fly",
+  "parts": [
+   "kingfisher_body.json",
+   "kingfisher_head.json",
+   "kingfisher_tail.json",
+   "kingfisher_leg_l.json",
+   "kingfisher_leg_r.json",
+   "kingfisher_wing_l.json",
+   "kingfisher_wing_r.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "cormorant",
+  "name": "鸕鶿",
+  "where": "日本湖區、河邊",
+  "food": "香魚",
+  "ability": "鵜飼：每天潛水幫你抓幾條香魚之類的小魚。",
+  "kind": "fly",
+  "parts": [
+   "cormorant_body.json",
+   "cormorant_head.json",
+   "cormorant_tail.json",
+   "cormorant_leg_l.json",
+   "cormorant_leg_r.json",
+   "cormorant_wing_l.json",
+   "cormorant_wing_r.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "tanuki",
+  "name": "狸貓",
+  "where": "日本湖區(只在晚上出現)",
+  "food": "公魚",
+  "ability": "招福：每天早上在你家門口留一個小禮物。",
+  "kind": "walk",
+  "parts": [
+   "tanuki_body.json",
+   "tanuki_head.json",
+   "tanuki_tail.json",
+   "tanuki_leg_bl.json",
+   "tanuki_leg_br.json",
+   "tanuki_leg_fl.json",
+   "tanuki_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "harbor_seal",
+  "name": "小斑海豹",
+  "where": "北國冷水海域",
+  "food": "遠東多線魚",
+  "ability": "坐船時在旁邊游；魚脫鉤跑掉時，偶爾會幫你叼回來。",
+  "kind": "slide",
+  "parts": [
+   "harbor_seal_body.json",
+   "harbor_seal_head.json",
+   "harbor_seal_tail.json",
+   "harbor_seal_leg_bl.json",
+   "harbor_seal_leg_br.json",
+   "harbor_seal_leg_fl.json",
+   "harbor_seal_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "arctic_fox",
+  "name": "北極狐",
+  "where": "北國雪原",
+  "food": "杜父魚",
+  "ability": "跑到附近某處往下撲，那裡的水下有比較大的魚。",
+  "kind": "walk",
+  "parts": [
+   "arctic_fox_body.json",
+   "arctic_fox_head.json",
+   "arctic_fox_tail.json",
+   "arctic_fox_leg_bl.json",
+   "arctic_fox_leg_br.json",
+   "arctic_fox_leg_fl.json",
+   "arctic_fox_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "giant_otter",
+  "name": "巨獺",
+  "where": "亞馬遜",
+  "food": "紅腹食人魚",
+  "ability": "你搏魚時牠在水裡繞著魚轉，魚的體力掉得快一點。",
+  "kind": "walk",
+  "parts": [
+   "giant_otter_body.json",
+   "giant_otter_head.json",
+   "giant_otter_tail.json",
+   "giant_otter_leg_bl.json",
+   "giant_otter_leg_br.json",
+   "giant_otter_leg_fl.json",
+   "giant_otter_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "pelican",
+  "name": "鵜鶘",
+  "where": "漁港、外海",
+  "food": "鯖魚",
+  "ability": "大嘴袋：魚護可以多裝 10 條魚。",
+  "kind": "fly",
+  "parts": [
+   "pelican_body.json",
+   "pelican_head.json",
+   "pelican_tail.json",
+   "pelican_leg_l.json",
+   "pelican_leg_r.json",
+   "pelican_wing_l.json",
+   "pelican_wing_r.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "formosan_dog",
+  "name": "台灣土狗",
+  "where": "到處都有，在漁港、溪邊流浪",
+  "food": "什麼魚都吃",
+  "ability": "護主：晚上有怪物靠近會吠叫；有牠在，野生海鷗不敢偷你的魚。",
+  "kind": "walk",
+  "parts": [
+   "formosan_dog_body.json",
+   "formosan_dog_head.json",
+   "formosan_dog_tail.json",
+   "formosan_dog_leg_bl.json",
+   "formosan_dog_leg_br.json",
+   "formosan_dog_leg_fl.json",
+   "formosan_dog_leg_fr.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "black_faced_spoonbill",
+  "name": "黑面琵鷺",
+  "where": "紅樹林河口(秋冬)",
+  "food": "虱目魚",
+  "ability": "冬候鳥：只有秋冬跟著你，春天飛回北方，秋天再回來找你。",
+  "kind": "fly",
+  "parts": [
+   "black_faced_spoonbill_body.json",
+   "black_faced_spoonbill_head.json",
+   "black_faced_spoonbill_tail.json",
+   "black_faced_spoonbill_leg_l.json",
+   "black_faced_spoonbill_leg_r.json",
+   "black_faced_spoonbill_wing_l.json",
+   "black_faced_spoonbill_wing_r.json"
+  ],
+  "acc": [
+   "basket",
+   "hat",
+   "headlamp",
+   "lifejacket",
+   "orange",
+   "scarf",
+   "sunglasses"
+  ]
+ }
+]
