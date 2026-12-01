@@ -231,16 +231,70 @@ footer { position: relative; z-index: 1; padding: 40px 6vw 64px 10vw; font-size:
   .depthnav li a:hover .t, .depthnav li a.on .t { display: inline; position: absolute; right: 100%; margin-right: 8px; white-space: nowrap; background: rgba(7,26,40,.9); padding: 0 8px; }
 }
 @media (max-width: 760px) {
-  main > section { padding: 80px 6vw 60px; }
-  footer { padding-left: 6vw; }
+  /* 手機:字小一點、段落間距緊一點、圖一欄一張、表格可以左右滑 */
+  body { font-size: 16px; line-height: 1.75; }
+  main > section { padding: 64px 5vw 48px; }
+  footer { padding-left: 5vw; }
+  h2 { font-size: 28px; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin-top: 26px; }
+  .gist { font-size: 16px; padding: 10px 14px; margin-bottom: 16px; }
+  .tip { padding: 10px 14px; }
+  .arts { grid-template-columns: 1fr; gap: 14px; }
+  .art { margin: 16px 0; }
+  .art img { border-width: 2px; box-shadow: 4px 4px 0 rgba(0,0,0,.35); }
+  .art figcaption { font-size: 13px; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; }
+  th, td { padding: 6px 8px; }
+  .cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { padding: 10px 12px; }
+  .card p { font-size: 14px; }
+  .mini { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini figure { padding: 6px; font-size: 12px; }
+  .mini img { height: 48px; }
+  .mini figcaption span { font-size: 11px; }
+  .hud { padding: 12px 14px; }
+  .hud .row { grid-template-columns: 60px 1fr 44px; font-size: 13px; }
+  .npcmenu { font-size: 13px; padding: 10px 12px; }
+  .quote { font-size: 15px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 12px; }
+  .grid .tag { padding: 18px 10px 12px; }
+  .grid h3 { font-size: 17px; }
+  .grid .pic img { max-width: 140px; max-height: 70px; }
+  .grid .pic { height: 74px; }
+  .grid p.desc { font-size: 13px; }
+  .pets { grid-template-columns: 1fr 1fr; gap: 22px 12px; }
+  .pets .tag { padding: 18px 10px 12px; }
+  .pets .pic { height: 120px; }
+  .pets .pic img { max-height: 116px; max-width: 140px; }
+  .pets h3 { font-size: 18px; }
+  .pets dl { font-size: 12px; grid-template-columns: 1fr; gap: 0; }
+  .pets dt { margin-top: 4px; }
+  .legends { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .legend img { max-width: 130px; max-height: 60px; }
+  .legend h3 { font-size: 16px; }
   .line, .bobber, .hook { left: 78%; } .bobber { left: calc(78% - 9px); } .hook { left: calc(78% - 6px); }
-  .depthnav { top: auto; bottom: 74px; right: 12px; transform: none; width: min(280px, 86vw); background: rgba(7,26,40,.96); border: 2px solid rgba(242,250,247,.3); padding: 14px 18px 14px 12px; opacity: 0; pointer-events: none; }
-  .depthnav.open { opacity: 1; pointer-events: auto; }
+  /* 目錄:小小的、半透明毛玻璃,點按鈕才出來,點旁邊就收起來 */
+  .depthnav { top: auto; bottom: calc(62px + env(safe-area-inset-bottom)); right: 8px; transform: translateY(8px); width: auto; max-width: 70vw; font-size: 12px;
+    background: rgba(7,26,40,.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid rgba(242,250,247,.18); border-radius: 8px; padding: 8px 12px 8px 10px;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+  .depthnav.show:not(.open) { opacity: 0; pointer-events: none; }   /* 手機上捲動不會自己跑出來,要按按鈕 */
+  .depthnav.open { opacity: 1; pointer-events: auto; transform: none; }
+  .depthnav .readout { margin-bottom: 6px; }
+  .depthnav .readout .m { font-size: 17px; }
+  .depthnav .readout .z { font-size: 11px; margin-top: 2px; }
+  .depthnav li a { padding: 1px 14px 1px 0; gap: 6px; color: rgba(242,250,247,.8); }
+  .depthnav li a .d { font-size: 11px; min-width: 3em; }
   .depthnav li a .t { display: inline; }
   .depthnav li a:hover .t, .depthnav li a.on .t { position: static; background: none; padding: 0; margin: 0; }
-  .tocbtn { display: flex; position: fixed; right: 12px; bottom: 14px; z-index: 7; align-items: center; gap: 8px; font: 500 15px var(--body); color: var(--ink); background: var(--gold); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 6px 14px; min-height: 44px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .tocbtn { display: flex; position: fixed; right: 8px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 7; align-items: center; gap: 6px;
+    font: 500 13px var(--body); color: var(--ink); background: rgba(255,213,106,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); padding: 4px 10px; min-height: 38px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
   .tocbtn.show { opacity: 1; pointer-events: auto; }
   .tocbtn b { font-family: var(--pixel); font-weight: 400; }
+}
+@media (max-width: 420px) {
+  .cols { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -872,6 +926,11 @@ $("tocbtn").onclick = () => {
   const open = $("depthnav").classList.toggle("open");
   $("tocbtn").setAttribute("aria-expanded", open);
 };
+document.addEventListener("pointerdown", e => {
+  if ($("depthnav").classList.contains("open") && !e.target.closest("#depthnav, #tocbtn")) {
+    $("depthnav").classList.remove("open"); $("tocbtn").setAttribute("aria-expanded", "false");
+  }
+});
 anchors(); onScroll();
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", () => { anchors(); current = -1; onScroll(); });
