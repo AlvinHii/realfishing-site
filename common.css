@@ -34,10 +34,7 @@ a { color: inherit; }
   border-bottom: 8px solid var(--surface);
 }
 .top .home { font-family: var(--pixel); font-size: 24px; text-decoration: none; margin-right: auto; }
-.top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
-.top nav a { text-decoration: none; padding: 6px 2px; border-bottom: 3px solid transparent; }
-.top nav a[aria-current="page"] { border-bottom-color: var(--bobber); }
-.top nav a:hover { border-bottom-color: var(--ink); }
+/* 導覽列的樣式在 chrome.css(浮標標籤) */
 
 .page { padding: 56px 6vw 96px; max-width: 1320px; }
 h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.1; margin: 0 0 14px; }
