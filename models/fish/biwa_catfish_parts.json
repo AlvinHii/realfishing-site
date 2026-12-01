@@ -1,11 +1,1 @@
-{
-  "id": "biwa_catfish",
-  "pivot": [
-    1,
-    7.5,
-    8
-  ],
-  "tail_swing": 34,
-  "tail_speed": 0.75,
-  "body_counter": 0.4
-}
+{"id": "biwa_catfish", "pivot": [[2.0, 7.0, 8]], "tail_swing": 34.0, "tail_speed": 0.75, "body_counter": 0.4, "size": 1.0}

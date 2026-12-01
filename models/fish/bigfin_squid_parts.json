@@ -1,11 +1,1 @@
-{
-  "id": "bigfin_squid",
-  "pivot": [
-    8,
-    8,
-    8
-  ],
-  "tail_swing": 0,
-  "tail_speed": 0,
-  "body_counter": 0
-}
+{"id": "bigfin_squid", "pivot": [[4.0, 7.875, 8]], "tail_swing": 16, "tail_speed": 0.8, "body_counter": 0.1, "size": 1.0}

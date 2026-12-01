@@ -1,11 +1,1 @@
-{
-  "id": "tiger_shark",
-  "pivot": [
-    -9,
-    8.125,
-    8
-  ],
-  "tail_swing": 22,
-  "tail_speed": 0.95,
-  "body_counter": 0.32
-}
+{"id": "tiger_shark", "pivot": [[-8.5, 8.25, 8]], "tail_swing": 22.0, "tail_speed": 0.95, "body_counter": 0.32, "size": 1.0}

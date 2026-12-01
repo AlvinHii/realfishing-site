@@ -1,11 +1,1 @@
-{
-  "id": "scat",
-  "pivot": [
-    4,
-    8.0,
-    8
-  ],
-  "tail_swing": 24,
-  "tail_speed": 1.0,
-  "body_counter": 0.2
-}
+{"id": "scat", "pivot": [[4.5, 8.0, 8]], "tail_swing": 24.0, "tail_speed": 1.0, "body_counter": 0.2, "size": 1.0}

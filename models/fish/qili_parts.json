@@ -1,11 +1,1 @@
-{
-  "id": "qili",
-  "pivot": [
-    4,
-    8.5,
-    8
-  ],
-  "tail_swing": 12,
-  "tail_speed": 1.8,
-  "body_counter": 0.1
-}
+{"id": "qili", "pivot": [[4.5, 7.75, 8]], "tail_swing": 12.0, "tail_speed": 1.8, "body_counter": 0.1, "size": 1.0}

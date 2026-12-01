@@ -1,11 +1,1 @@
-{
-  "id": "milkfish",
-  "pivot": [
-    4,
-    8.0,
-    8
-  ],
-  "tail_swing": 16,
-  "tail_speed": 1.5,
-  "body_counter": 0.15
-}
+{"id": "milkfish", "pivot": [[5.5, 8.0, 8]], "tail_swing": 16.0, "tail_speed": 1.5, "body_counter": 0.15, "size": 1.0}

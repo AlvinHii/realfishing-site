@@ -1,11 +1,1 @@
-{
-  "id": "golden_koi",
-  "pivot": [
-    5,
-    8.0,
-    8
-  ],
-  "tail_swing": 28,
-  "tail_speed": 0.8,
-  "body_counter": 0.25
-}
+{"id": "golden_koi", "pivot": [[4.5, 7.75, 8]], "tail_swing": 28.0, "tail_speed": 0.8, "body_counter": 0.25, "size": 1.0}

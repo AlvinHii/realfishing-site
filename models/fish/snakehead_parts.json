@@ -1,11 +1,1 @@
-{
-  "id": "snakehead",
-  "pivot": [
-    4,
-    8.0,
-    8
-  ],
-  "tail_swing": 40,
-  "tail_speed": 0.8,
-  "body_counter": 0.45
-}
+{"id": "snakehead", "pivot": [[4.0, 7.75, 8]], "tail_swing": 40.0, "tail_speed": 0.8, "body_counter": 0.45, "size": 1.0}

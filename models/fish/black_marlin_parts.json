@@ -1,11 +1,1 @@
-{
-  "id": "black_marlin",
-  "pivot": [
-    -8,
-    8.25,
-    8
-  ],
-  "tail_swing": 13,
-  "tail_speed": 1.8,
-  "body_counter": 0.1
-}
+{"id": "black_marlin", "pivot": [[-8.0, 8.0, 8]], "tail_swing": 13.0, "tail_speed": 1.8, "body_counter": 0.1, "size": 1.0}

@@ -509,7 +509,7 @@
   "desc": "",
   "img": true,
   "flags": [],
-  "swim": false,
+  "swim": true,
   "mid": false
  },
  {

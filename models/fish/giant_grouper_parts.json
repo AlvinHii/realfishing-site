@@ -1,11 +1,1 @@
-{
-  "id": "giant_grouper",
-  "pivot": [
-    -4,
-    8.25,
-    8
-  ],
-  "tail_swing": 28,
-  "tail_speed": 0.8,
-  "body_counter": 0.25
-}
+{"id": "giant_grouper", "pivot": [[-1.0, 8.125, 8]], "tail_swing": 28.0, "tail_speed": 0.8, "body_counter": 0.25, "size": 1.0}

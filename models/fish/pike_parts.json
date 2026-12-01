@@ -1,11 +1,1 @@
-{
-  "id": "pike",
-  "pivot": [
-    1,
-    7.5,
-    8
-  ],
-  "tail_swing": 24,
-  "tail_speed": 1.0,
-  "body_counter": 0.2
-}
+{"id": "pike", "pivot": [[1.0, 7.75, 8]], "tail_swing": 24.0, "tail_speed": 1.0, "body_counter": 0.2, "size": 1.0}

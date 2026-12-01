@@ -1,11 +1,1 @@
-{
-  "id": "sailfish",
-  "pivot": [
-    -9,
-    8.25,
-    8
-  ],
-  "tail_swing": 13,
-  "tail_speed": 1.8,
-  "body_counter": 0.1
-}
+{"id": "sailfish", "pivot": [[-2.5, 8.0, 8]], "tail_swing": 13.0, "tail_speed": 1.8, "body_counter": 0.1, "size": 1.0}

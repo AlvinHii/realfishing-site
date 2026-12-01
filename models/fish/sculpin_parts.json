@@ -1,11 +1,1 @@
-{
-  "id": "sculpin",
-  "pivot": [
-    5,
-    7.5,
-    8
-  ],
-  "tail_swing": 28,
-  "tail_speed": 0.8,
-  "body_counter": 0.25
-}
+{"id": "sculpin", "pivot": [[4.5, 7.5, 8]], "tail_swing": 28.0, "tail_speed": 0.8, "body_counter": 0.25, "size": 1.0}

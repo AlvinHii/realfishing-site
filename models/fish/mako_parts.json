@@ -1,11 +1,1 @@
-{
-  "id": "mako",
-  "pivot": [
-    -8,
-    8.0,
-    8
-  ],
-  "tail_swing": 22,
-  "tail_speed": 0.95,
-  "body_counter": 0.32
-}
+{"id": "mako", "pivot": [[-8.0, 8.0, 8]], "tail_swing": 22.0, "tail_speed": 0.95, "body_counter": 0.32, "size": 1.0}

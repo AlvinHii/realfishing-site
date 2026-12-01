@@ -1,11 +1,1 @@
-{
-  "id": "catfish",
-  "pivot": [
-    1,
-    7.5,
-    8
-  ],
-  "tail_swing": 40,
-  "tail_speed": 0.8,
-  "body_counter": 0.45
-}
+{"id": "catfish", "pivot": [[2.0, 7.0, 8]], "tail_swing": 40.0, "tail_speed": 0.8, "body_counter": 0.45, "size": 1.0}

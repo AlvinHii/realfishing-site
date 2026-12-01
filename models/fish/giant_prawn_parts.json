@@ -1,11 +1,1 @@
-{
-  "id": "giant_prawn",
-  "pivot": [
-    3,
-    5,
-    8
-  ],
-  "tail_swing": 10,
-  "tail_speed": 0.9,
-  "body_counter": 0.1
-}
+{"id": "giant_prawn", "pivot": [[5.0, 9.0, 8]], "tail_swing": 10.0, "tail_speed": 0.9, "body_counter": 0.1, "size": 1.0}
